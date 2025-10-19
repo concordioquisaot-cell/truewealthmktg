@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Your TRUE WEALTH Potential</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        header {
+            background: linear-gradient(to right, #1a2a6c, #2c3e50);
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .gold-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            position: relative;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fdbb2d, #b21f1f);
+            box-shadow: 0 0 20px rgba(253, 187, 45, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .quiz-container {
+            padding: 2.5rem;
+        }
+        
+        .question {
+            margin-bottom: 2.5rem;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .question.active {
+            display: block;
+        }
+        
+        .question-number {
+            font-size: 0.9rem;
+            color: #1a2a6c;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .question-text {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: #1a2a6c;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .option {
+            padding: 1.2rem 1.5rem;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+            border-color: #1a2a6c;
+            transform: translateY(-2px);
+        }
+        
+        .option.selected {
+            background: #1a2a6c;
+            color: white;
+            border-color: #1a2a6c;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        
+        button {
+            padding: 0.9rem 1.8rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        #prev-btn {
+            background: #6c757d;
+            color: white;
+        }
+        
+        #prev-btn:hover {
+            background: #5a6268;
+        }
+        
+        #next-btn {
+            background: #1a2a6c;
+            color: white;
+        }
+        
+        #next-btn:hover {
+            background: #0d1a4d;
+            transform: translateY(-2px);
+        }
+        
+        .results {
+            display: none;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .results h2 {
+            font-size: 2rem;
+            color: #1a2a6c;
+            margin-bottom: 1.5rem;
+        }
+        
+        .results p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            color: #495057;
+        }
+        
+        .book-cover {
+            width: 180px;
+            height: 250px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .book-cover:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%);
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #fdbb2d 0%, #fdbb2d 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 0.4em;
+            background-position: 0 88%;
+            font-weight: 700;
+        }
+        
+        .buy-button {
+            display: inline-block;
+            background: linear-gradient(to right, #b21f1f, #fdbb2d);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            margin-top: 1.5rem;
+            box-shadow: 0 5px 15px rgba(178, 31, 31, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .buy-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(178, 31, 31, 0.6);
+        }
+        
+        .quote {
+            font-style: italic;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-left: 4px solid #1a2a6c;
+            border-radius: 0 8px 8px 0;
+            text-align: left;
+        }
+        
+        .author-note {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f0f8ff;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #1a2a6c, #fdbb2d);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .wealth-type {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a2a6c;
+            margin: 1rem 0;
+        }
+        
+        .result-description {
+            text-align: left;
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .quiz-container {
+                padding: 1.5rem;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .option {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="gold-icon">$</div>
+            <h1>Discover Your TRUE WEALTH Potential</h1>
+            <p>Are you chasing gold or becoming the One behind it? Take this 3-minute assessment to uncover your wealth mindset and transform your relationship with abundance.</p>
+        </header>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <div class="quiz-container">
+            <!-- Question 1 -->
+            <div class="question active" id="question1">
+                <div class="question-number">Question 1 of 5</div>
+                <div class="question-text">When you think about wealth, what immediately comes to mind?</div>
+                <div class="options">
+                    <div class="option" data-value="A">Financial security, assets, and material possessions</div>
+                    <div class="option" data-value="B">Freedom to do what I want, when I want</div>
+                    <div class="option" data-value="C">Making a meaningful impact and helping others</div>
+                    <div class="option" data-value="D">A sense of inner peace, purpose, and alignment</div>
+                </div>
+            </div>
+            
+            <!-- Question 2 -->
+            <div class="question" id="question2">
+                <div class="question-number">Question 2 of 5</div>
+                <div class="question-text">How do you typically approach earning money?</div>
+                <div class="options">
+                    <div class="option" data-value="A">I work hard and hope to eventually get ahead</div>
+                    <div class="option" data-value="B">I have a clear plan and I'm executing it step by step</div>
+                    <div class="option" data-value="C">I focus on creating value and serving others</div>
+                    <div class="option" data-value="D">I align my work with my purpose and let value flow naturally</div>
+                </div>
+            </div>
+            
+            <!-- Question 3 -->
+            <div class="question" id="question3">
+                <div class="question-number">Question 3 of 5</div>
+                <div class="question-text">When facing financial challenges, what's your typical response?</div>
+                <div class="options">
+                    <div class="option" data-value="A">Stress and worry about not having enough</div>
+                    <div class="option" data-value="B">Problem-solving mode - I look for practical solutions</div>
+                    <div class="option" data-value="C">I seek opportunities to create more value</div>
+                    <div class="option" data-value="D">I reflect on my alignment and trust the process</div>
+                </div>
+            </div>
+            
+            <!-- Question 4 -->
+            <div class="question" id="question4">
+                <div class="question-number">Question 4 of 5</div>
+                <div class="question-text">What does "true wealth" mean to you personally?</div>
+                <div class="options">
+                    <div class="option" data-value="A">Having enough money to never worry again</div>
+                    <div class="option" data-value="B">Financial independence and the ability to enjoy life</div>
+                    <div class="option" data-value="C">Using resources to make a positive difference</div>
+                    <div class="option" data-value="D">Living in alignment with my purpose and values</div>
+                </div>
+            </div>
+            
+            <!-- Question 5 -->
+            <div class="question" id="question5">
+                <div class="question-number">Question 5 of 5</div>
+                <div class="question-text">How do you feel about this statement: "Wealth is attracted, not chased"?</div>
+                <div class="options">
+                    <div class="option" data-value="A">It sounds nice but doesn't match my experience</div>
+                    <div class="option" data-value="B">I believe in working smart, not just hard</div>
+                    <div class="option" data-value="C">I've noticed opportunities come when I focus on value</div>
+                    <div class="option" data-value="D">This resonates deeply with how I want to live</div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <div class="navigation">
+                <button id="prev-btn" disabled>Previous</button>
+                <button id="next-btn">Next</button>
+            </div>
+        </div>
+        
+        <!-- Results Section -->
+        <div class="results" id="results">
+            <div class="book-cover">
+                TRUE WEALTH: Becoming The One Behind the Gold
+            </div>
+            <h2>Your Wealth Mindset Revealed</h2>
+            
+            <div id="result-content">
+                <!-- This will be populated by JavaScript based on user's answers -->
+            </div>
+            
+            <div class="quote">
+                "TRUE WEALTH is not about what you own—it's about who you become. It invites you to stop chasing money and start becoming the kind of person it's drawn to."
+            </div>
+            
+            <p>Based on your answers, <span class="highlight">"TRUE WEALTH: Becoming The One Behind the Gold"</span> is the perfect guide to help you transform your relationship with abundance.</p>
+            
+            <p>This book will show you how to:</p>
+            
+            <div class="result-description">
+                <p>• Shift from chasing wealth to <strong>becoming the value</strong> that attracts it</p>
+                <p>• Understand the hidden meaning behind <strong>M-ONE-Y</strong> and transform your financial exchanges</p>
+                <p>• Master the <strong>T-I-M-E formula</strong> (Talent, Idea, Money, Effort) for manifestation</p>
+                <p>• Learn to <strong>"tie your goat"</strong> - capture and structure your unique value</p>
+                <p>• Create sustainable <strong>flow instead of force</strong> in your wealth journey</p>
+            </div>
+            
+            <p><strong>Stop wondering who you could become. Start walking the path to TRUE WEALTH.</strong></p>
+            
+            <a href="https://payhip.com/b/1Qd4A?fbclid=IwVERDUANh4IpleHRuA2FlbQIxMQABHgUnvC-qlheuVmuOPKUSeosmjrxldYj7fD3fCCcG_7Ri5Ub7WVKVw_cN0JI1_aem_nZ3oNd6c2aT9lDvUrHyNag" class="buy-button" target="_blank">Get Your Copy Now</a>
+            
+            <div class="author-note">
+                <p><strong>Special Note:</strong> The author, Concordio Quisaot, brings decades of experience as a CPA, executive leader, and wealth philosopher. This book is the culmination of his journey from financial expertise to profound wisdom about what true wealth really means.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const questions = document.querySelectorAll('.question');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const progressBar = document.getElementById('progress');
+            const resultsSection = document.getElementById('results');
+            const resultContent = document.getElementById('result-content');
+            let currentQuestion = 0;
+            let userAnswers = [];
+            
+            // Wealth type descriptions
+            const wealthTypes = {
+                'A': {
+                    title: 'Wealth Seeker',
+                    description: 'You\'re focused on external accumulation and security. While practical, this approach can leave you feeling like you\'re always chasing without ever arriving. TRUE WEALTH will help you shift from seeking to becoming.'
+                },
+                'B': {
+                    title: 'Wealth Builder',
+                    description: 'You have a strategic approach to wealth creation and understand the importance of planning. TRUE WEALTH will help you add deeper meaning and alignment to your financial strategies.'
+                },
+                'C': {
+                    title: 'Value Creator',
+                    description: 'You understand that wealth flows from creating value for others. TRUE WEALTH will help you refine this approach and align it with your deepest purpose.'
+                },
+                'D': {
+                    title: 'Alignment Navigator',
+                    description: 'You resonate with the idea that true wealth comes from inner alignment and purpose. TRUE WEALTH will help you deepen this understanding and manifest it in tangible ways.'
+                }
+            };
+            
+            // Update progress bar
+            function updateProgress() {
+                const progress = ((currentQuestion + 1) / questions.length) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            // Show current question
+            function showQuestion(index) {
+                questions.forEach((question, i) => {
+                    question.classList.toggle('active', i === index);
+                });
+                
+                // Update buttons
+                prevBtn.disabled = index === 0;
+                nextBtn.textContent = index === questions.length - 1 ? 'See Results' : 'Next';
+                
+                updateProgress();
+            }
+            
+            // Option selection
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from siblings
+                    const siblings = this.parentElement.children;
+                    for (let sibling of siblings) {
+                        sibling.classList.remove('selected');
+                    }
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Store the answer
+                    userAnswers[currentQuestion] = this.getAttribute('data-value');
+                });
+            });
+            
+            // Next button click
+            nextBtn.addEventListener('click', function() {
+                if (currentQuestion < questions.length - 1) {
+                    // Make sure an option is selected
+                    if (userAnswers[currentQuestion] === undefined) {
+                        alert('Please select an option before continuing.');
+                        return;
+                    }
+                    
+                    currentQuestion++;
+                    showQuestion(currentQuestion);
+                } else {
+                    // Make sure an option is selected for the last question
+                    if (userAnswers[currentQuestion] === undefined) {
+                        alert('Please select an option to see your results.');
+                        return;
+                    }
+                    
+                    // Show results
+                    showResults();
+                    document.querySelector('.quiz-container').style.display = 'none';
+                    resultsSection.style.display = 'block';
+                    progressBar.style.width = '100%';
+                }
+            });
+            
+            // Previous button click
+            prevBtn.addEventListener('click', function() {
+                if (currentQuestion > 0) {
+                    currentQuestion--;
+                    showQuestion(currentQuestion);
+                }
+            });
+            
+            // Show results based on user answers
+            function showResults() {
+                // Calculate the most common answer type
+                const answerCount = { A: 0, B: 0, C: 0, D: 0 };
+                userAnswers.forEach(answer => {
+                    answerCount[answer]++;
+                });
+                
+                // Find the most frequent answer
+                let maxCount = 0;
+                let dominantType = 'A';
+                
+                for (const type in answerCount) {
+                    if (answerCount[type] > maxCount) {
+                        maxCount = answerCount[type];
+                        dominantType = type;
+                    }
+                }
+                
+                // Display the result
+                const wealthType = wealthTypes[dominantType];
+                resultContent.innerHTML = `
+                    <div class="wealth-type">Your Wealth Mindset: ${wealthType.title}</div>
+                    <div class="result-description">${wealthType.description}</div>
+                `;
+            }
+            
+            // Initialize
+            showQuestion(currentQuestion);
+        });
+    </script>
+</body>
+</html>
